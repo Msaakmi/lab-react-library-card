@@ -2,9 +2,8 @@ import AuthForm from "../components/auth-form";
 import useAuthContext from "../hooks/use-auth-context";
 export default function Login() {
   // TODO 3.1 Sustituye esta función provisional por login del hook.
-  function login() {
-    const { login } = useAuthContext()
-  }
+  const { login } = useAuthContext()
+
   return (
     <section>
       <span className="kicker">Área de socios</span>
