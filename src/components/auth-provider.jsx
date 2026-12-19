@@ -5,7 +5,7 @@ import AuthContext from "../contexts/auth-context";
 import * as authService from "../services/auth-service"
 
 export default function AuthProvider({ children }) {
-  const [user, setUser] = useState(null)
+  const [currentUser, setCurrentUser] = useState(null)
   const [accessToken, setAccessToken] = useState(null)
 
   const isAuthenticated = Boolean(accessToken)
@@ -13,7 +13,7 @@ export default function AuthProvider({ children }) {
   function login(values) {
     return authService.login(values).then((data) => {
       setAccessToken(data.accessToken)
-      setUser(data.user)
+      setCurrentUser(data.user)
       return data
     })
   }
@@ -21,12 +21,12 @@ export default function AuthProvider({ children }) {
   function logout() {
     return authService.logout(accessToken).then(() => {
       setAccessToken(null)
-      setUser(null)
+      setCurrentUser(null)
     })
   }
 
   return (
-    <AuthContext.Provider value = {{isAuthenticated, user, accessToken, login, logout}}>
+    <AuthContext.Provider value = {{isAuthenticated, currentUser, login, logout}}>
       {children}
     </AuthContext.Provider>
   )
